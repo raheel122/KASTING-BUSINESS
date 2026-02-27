@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Cast | High-Quality Investment Castings</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           1. PREMIUM CSS VARIABLES & RESETS
+        ========================================= */
+        :root {
+            --primary: #f97316; /* Molten Orange */
+            --primary-glow: rgba(249, 115, 22, 0.4);
+            --dark: #0a0f1d; /* Deep Slate */
+            --darker: #04070c; /* Near Black */
+            --light: #f8fafc;
+            --gray: #64748b;
+            --border: #e2e8f0;
+            --transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--light); color: var(--dark); line-height: 1.7; overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; object-fit: cover; }
+
+        .container { max-width: 1300px; margin: 0 auto; padding: 0 24px; }
+        .section-title { font-size: 3rem; font-weight: 800; text-align: center; margin-bottom: 15px; letter-spacing: -1px; }
+        .section-subtitle { text-align: center; color: var(--gray); margin-bottom: 60px; font-size: 1.15rem; max-width: 800px; margin-left: auto; margin-right: auto; }
+        section { padding: 120px 0; position: relative; }
+
+        /* Buttons with Premium Glow */
+        .btn { display: inline-block; padding: 15px 35px; font-weight: 600; border-radius: 4px; transition: var(--transition); cursor: pointer; letter-spacing: 0.5px; position: relative; overflow: hidden; z-index: 1; }
+        .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 20px var(--primary-glow); border: 2px solid var(--primary); }
+        .btn-primary::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: rgba(255,255,255,0.2); transition: var(--transition); z-index: -1; }
+        .btn-primary:hover::before { left: 0; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 25px var(--primary-glow); }
+        .btn-outline { background: transparent; color: #fff; border: 2px solid #fff; }
+        .btn-outline:hover { background: #fff; color: var(--dark); transform: translateY(-3px); }
+
+        /* =========================================
+           2. FLAWLESS HEADER & NAVIGATION
+        ========================================= */
+        .top-bar { background: var(--darker); color: #cbd5e1; font-size: 0.85rem; padding: 12px 0; font-weight: 400; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .top-bar .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .contact-info span { margin-right: 25px; display: inline-flex; align-items: center; gap: 8px; }
+
+        header { background: rgba(255, 255, 255, 0.95); border-bottom: 1px solid var(--border); position: fixed; top: 45px; width: 100%; z-index: 1000; transition: var(--transition); backdrop-filter: blur(12px); }
+        header.scrolled { top: 0; box-shadow: 0 10px 40px rgba(0,0,0,0.08); padding: 5px 0; background: rgba(255, 255, 255, 0.98); }
+        
+        .nav-container { display: flex; justify-content: space-between; align-items: center; padding: 15px 24px; max-width: 1300px; margin: 0 auto; }
+        .logo h2 { font-size: 2.2rem; font-weight: 800; letter-spacing: -1.5px; color: var(--dark); }
+        .logo span { color: var(--primary); }
+        
+        .nav-menu { flex-grow: 1; display: flex; justify-content: center; }
+        .nav-menu ul { display: flex; gap: 40px; align-items: center; }
+        .nav-menu > ul > li { position: relative; padding: 10px 0; }
+        .nav-menu a { font-weight: 600; font-size: 0.95rem; color: var(--dark); position: relative; padding-bottom: 5px; }
+        .nav-menu a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: 0; left: 0; background-color: var(--primary); transition: var(--transition); }
+        .nav-menu a:hover::after { width: 100%; }
+        
+        /* Dropdowns */
+        .dropdown-menu { opacity: 0; visibility: hidden; transform: translateY(20px); position: absolute; top: 100%; left: 0; background: #fff; min-width: 250px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); border-radius: 8px; border-top: 3px solid var(--primary); padding: 15px 0; transition: var(--transition); z-index: 100; }
+        .nav-menu li:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-menu a { display: block; padding: 12px 24px; font-weight: 500; color: var(--gray); }
+        .dropdown-menu a::after { display: none; }
+        .dropdown-menu a:hover { background: var(--light); color: var(--primary); padding-left: 30px; }
+
+        /* =========================================
+           3. HERO SECTION (PARALLAX ZOOM)
+        ========================================= */
+        .hero { height: 100vh; min-height: 800px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; margin-top: 45px; }
+        .hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: url('https://images.unsplash.com/photo-1565514020179-026b92b84bb6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover; z-index: 1; transform: scale(1.05); animation: slowZoom 20s linear infinite alternate; }
+        .hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(4, 7, 12, 0.9) 0%, rgba(10, 15, 29, 0.7) 100%); z-index: 2; }
+        
+        @keyframes slowZoom { 0% { transform: scale(1); } 100% { transform: scale(1.15); } }
+
+        .hero-content { position: relative; z-index: 3; text-align: center; color: #fff; max-width: 1000px; padding: 0 20px; }
+        .hero h1 { font-size: 5rem; line-height: 1.1; margin-bottom: 25px; text-shadow: 0 10px 30px rgba(0,0,0,0.8); letter-spacing: -2px; }
+        .hero p { font-size: 1.3rem; color: #cbd5e1; margin-bottom: 40px; font-weight: 300; line-height: 1.8; }
+
+        /* =========================================
+           4. ABOUT US (SPLIT LAYOUT)
+        ========================================= */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        .about-text h3 { font-size: 2.8rem; margin-bottom: 25px; line-height: 1.2; letter-spacing: -1px; }
+        .about-image { position: relative; height: 600px; border-radius: 16px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.15); }
+        .about-image img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+        .about-image:hover img { transform: scale(1.05); }
+        .experience-badge { position: absolute; bottom: -30px; left: -30px; background: var(--primary); color: #fff; padding: 40px; border-radius: 50%; width: 180px; height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-shadow: 0 15px 30px var(--primary-glow); border: 8px solid #fff; }
+        .experience-badge h2 { font-size: 3rem; line-height: 1; }
+        .experience-badge span { font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* =========================================
+           5. PROCESS TIMELINE (LOST WAX)
+        ========================================= */
+        .process-section { background: var(--dark); color: #fff; }
+        .process-section .section-subtitle { color: #94a3b8; }
+        .process-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; position: relative; }
+        .process-card { background: var(--darker); padding: 40px 30px; border-radius: 12px; border: 1px solid #1e293b; transition: var(--transition); position: relative; overflow: hidden; z-index: 1; }
+        .process-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 0; background: var(--primary); transition: var(--transition); z-index: -1; }
+        .process-card:hover::before { height: 100%; }
+        .process-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+        .step-number { font-size: 4rem; font-weight: 800; color: rgba(255,255,255,0.05); position: absolute; top: 10px; right: 20px; line-height: 1; }
+        .process-card h4 { font-size: 1.4rem; margin-bottom: 15px; color: #fff; }
+        .process-card p { color: #94a3b8; font-size: 0.95rem; }
+
+        /* =========================================
+           6. GLOBAL PRESENCE (INFINITE MARQUEE)
+        ========================================= */
+        .presence-section { padding: 80px 0; background: #fff; overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .marquee-wrapper { display: flex; white-space: nowrap; overflow: hidden; position: relative; width: 100vw; margin-left: calc(-50vw + 50%); }
+        .marquee-wrapper::before, .marquee-wrapper::after { content: ''; position: absolute; top: 0; width: 200px; height: 100%; z-index: 2; pointer-events: none; }
+        .marquee-wrapper::before { left: 0; background: linear-gradient(to right, #fff, transparent); }
+        .marquee-wrapper::after { right: 0; background: linear-gradient(to left, #fff, transparent); }
+        .marquee-content { display: flex; animation: marquee 30s linear infinite; gap: 60px; padding: 0 30px; }
+        .marquee-content h3 { font-size: 2.5rem; font-weight: 800; color: transparent; -webkit-text-stroke: 1px var(--gray); text-transform: uppercase; letter-spacing: 2px; transition: var(--transition); cursor: default; }
+        .marquee-content h3:hover { color: var(--primary); -webkit-text-stroke: 0px; text-shadow: 0 10px 20px var(--primary-glow); }
+        
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* =========================================
+           7. BLOG SECTION
+        ========================================= */
+        .blog-section { background: var(--light); }
+        .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px; }
+        .blog-card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,0.05); transition: var(--transition); border: 1px solid var(--border); }
+        .blog-card:hover { transform: translateY(-10px); box-shadow: 0 25px 50px rgba(0,0,0,0.1); }
+        .blog-img { height: 250px; overflow: hidden; position: relative; }
+        .blog-img img { width: 100%; height: 100%; transition: var(--transition); }
+        .blog-card:hover .blog-img img { transform: scale(1.1); }
+        .blog-date { position: absolute; top: 20px; left: 20px; background: var(--primary); color: #fff; padding: 8px 16px; border-radius: 4px; font-weight: 600; font-size: 0.85rem; z-index: 2; }
+        .blog-content { padding: 30px; }
+        .blog-content h4 { font-size: 1.4rem; margin-bottom: 15px; line-height: 1.4; }
+        .blog-content p { color: var(--gray); margin-bottom: 20px; }
+        .read-more { font-weight: 600; color: var(--primary); display: inline-flex; align-items: center; gap: 5px; }
+        .read-more::after { content: '→'; transition: transform 0.3s; }
+        .read-more:hover::after { transform: translateX(5px); }
+
+        /* =========================================
+           8. MASTER ANIMATIONS
+        ========================================= */
+        .reveal-up { opacity: 0; transform: translateY(50px); transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1); }
+        .reveal-left { opacity: 0; transform: translateX(-50px); transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1); }
+        .reveal-right { opacity: 0; transform: translateX(50px); transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1); }
+        .reveal-scale { opacity: 0; transform: scale(0.9); transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1); }
+        
+        .active { opacity: 1; transform: translate(0) scale(1); }
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+
+        /* =========================================
+           9. FOOTER
+        ========================================= */
+        footer { background: #020408; color: #94a3b8; padding: 100px 0 30px; border-top: 1px solid #1e293b; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 60px; margin-bottom: 60px; }
+        .footer-col h4 { color: #fff; font-size: 1.3rem; margin-bottom: 25px; font-weight: 600; }
+        .footer-col ul li { margin-bottom: 15px; }
+        .footer-col a:hover { color: var(--primary); padding-left: 5px; }
+        .contact-list li { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 20px !important; line-height: 1.6; }
+        .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid #1e293b; font-size: 0.95rem; letter-spacing: 0.5px; }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span>📧 info@starcastdemo.com</span>
+                <span>📧 sales@starcastdemo.com</span>
+            </div>
+            <div class="contact-info">
+                <span>📞 +91 94266 69363</span>
+                <span>📞 +91 95746 80103</span>
+            </div>
+        </div>
+    </div>
+
+    <header id="main-header">
+        <div class="nav-container">
+            <a href="index.html" class="logo"><h2>STAR<span>CAST</span></h2></a>
+            
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li class="dropdown"><a href="#about">About Us ▾</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#">Our Team</a></li>
+                            <li><a href="#">Quality</a></li>
+                            <li><a href="#">Infrastructure</a></li>
+                            <li><a href="#">Company Potentiality</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown"><a href="#products">Product ▾</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#">Pump</a></li>
+                            <li><a href="#">Valves</a></li>
+                            <li><a href="#">General Engineering</a></li>
+                            <li><a href="#">Automation</a></li>
+                            <li><a href="#">Oil & Gas</a></li>
+                            <li><a href="#">Earth Movers</a></li>
+                            <li><a href="#">Precised Machine Components</a></li>
+                            <li><a href="#">Railways & Agriculture</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Career</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                </ul>
+            </nav>
+            
+            <div class="nav-cta">
+                <a href="tel:+919426669363" class="btn btn-primary">Call Now</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content reveal-up">
+            <h1 style="color: var(--primary); font-size: 1.2rem; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 20px; text-shadow: none;">Investment Casting Excellence</h1>
+            <h1>Transforming Ideas into<br>High-Quality Castings.</h1>
+            <p>Meticulously produced through the renowned "Lost Wax" method. Ensuring satisfaction and reliability at every step of the production process.</p>
+            <div style="display: flex; gap: 20px; justify-content: center; margin-top: 40px;">
+                <a href="#products" class="btn btn-primary">Explore Our Products</a>
+                <a href="#contact" class="btn btn-outline">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="container about-grid">
+        <div class="about-text reveal-left">
+            <h4 style="color: var(--primary); font-weight: 600; letter-spacing: 2px; margin-bottom: 15px; text-transform: uppercase;">About Star Cast</h4>
+            <h3>A Holistic Approach to Finished Goods.</h3>
+            <p style="margin-bottom: 20px; color: var(--gray); font-size: 1.1rem;">Star Cast stands as a prominent collaborator and manufacturer specializing in top-tier Investment Castings crafted from stainless steel. Our cutting-edge facility epitomizes modernity and efficiency in manufacturing.</p>
+            <p style="margin-bottom: 40px; color: var(--gray); font-size: 1.1rem;">Dedicated to upholding the highest industry benchmarks, we consistently deliver excellence in product quality, punctuality in delivery, and steadfastness in process reliability.</p>
+            <a href="#" class="btn btn-outline" style="color: var(--dark); border-color: var(--border);">Discover Our Legacy</a>
+        </div>
+        <div class="about-image reveal-right delay-1">
+            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Star Cast Facility">
+            <div class="experience-badge">
+                <h2>20</h2>
+                <span>Years<br>Expertise</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="process-section">
+        <div class="container">
+            <h2 class="section-title reveal-up">The Lost Wax Process</h2>
+            <p class="section-subtitle reveal-up">Producing high quality products of intricate shapes and forms with an accurate precision, offering freedom of material, shape, and size.</p>
+            
+            <div class="process-grid">
+                <div class="process-card reveal-up delay-1">
+                    <span class="step-number">01</span>
+                    <h4>Die Development</h4>
+                    <p>Tool design - 'Negative' of final casting. Aluminium or Steel tool.</p>
+                </div>
+                <div class="process-card reveal-up delay-2">
+                    <span class="step-number">02</span>
+                    <h4>Wax Injection</h4>
+                    <p>Automatic wax injection at accurate pressure and temperature.</p>
+                </div>
+                <div class="process-card reveal-up delay-3">
+                    <span class="step-number">03</span>
+                    <h4>Wax Pattern Cluster</h4>
+                    <p>Assemble pattern onto sprue. Accurate gate for metal flow.</p>
+                </div>
+                <div class="process-card reveal-up delay-1">
+                    <span class="step-number">04</span>
+                    <h4>Shelling of Sand</h4>
+                    <p>Sprinkle ceramic sand and formation of sand layers.</p>
+                </div>
+                <div class="process-card reveal-up delay-2">
+                    <span class="step-number">05</span>
+                    <h4>Dewaxing & Pouring</h4>
+                    <p>Wax melting from ceramic form, melt down desired steel alloy.</p>
+                </div>
+                <div class="process-card reveal-up delay-3">
+                    <span class="step-number">06</span>
+                    <h4>Quality Control</h4>
+                    <p>Validation of Dimension and tolerances before shipment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="presence-section">
+        <div class="container">
+            <h2 class="section-title reveal-up" style="margin-bottom: 40px;">Our Global Presence</h2>
+        </div>
+        <div class="marquee-wrapper reveal-scale">
+            <div class="marquee-content">
+                <h3>INDIA</h3> <h3>GERMANY</h3> <h3>USA</h3> <h3>CANADA</h3> <h3>UK</h3> <h3>OMAN</h3> <h3>ITALY</h3> <h3>NETHERLANDS</h3> <h3>SPAIN</h3> <h3>FINLAND</h3> <h3>POLAND</h3> <h3>QATAR</h3> <h3>JAPAN</h3> <h3>FRANCE</h3> <h3>SWEDEN</h3> <h3>PORTUGAL</h3> <h3>ISRAEL</h3> <h3>TURKEY</h3>
+                <h3>INDIA</h3> <h3>GERMANY</h3> <h3>USA</h3> <h3>CANADA</h3> <h3>UK</h3> <h3>OMAN</h3> <h3>ITALY</h3> <h3>NETHERLANDS</h3> <h3>SPAIN</h3> <h3>FINLAND</h3> <h3>POLAND</h3> <h3>QATAR</h3> <h3>JAPAN</h3> <h3>FRANCE</h3> <h3>SWEDEN</h3> <h3>PORTUGAL</h3> <h3>ISRAEL</h3> <h3>TURKEY</h3>
+            </div>
+        </div>
+    </section>
+
+    <section id="blog" class="blog-section">
+        <div class="container">
+            <h2 class="section-title reveal-up">Latest News & Blogs</h2>
+            <p class="section-subtitle reveal-up">Insights and updates from the investment casting industry.</p>
+            
+            <div class="blog-grid">
+                <div class="blog-card reveal-up delay-1">
+                    <div class="blog-img">
+                        <span class="blog-date">September 4, 2024</span>
+                        <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Quality Control">
+                    </div>
+                    <div class="blog-content">
+                        <h4>Quality Control in Investment Casting</h4>
+                        <p>Discover the rigorous validation of dimensions, tolerances, and element analysis required for premium castings.</p>
+                        <a href="#" class="read-more">Read Article</a>
+                    </div>
+                </div>
+
+                <div class="blog-card reveal-up delay-2">
+                    <div class="blog-img">
+                        <span class="blog-date">September 18, 2022</span>
+                        <img src="https://images.unsplash.com/photo-1535320903710-d993d3d77d29?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Process of Investment">
+                    </div>
+                    <div class="blog-content">
+                        <h4>Understanding the Process of Investment</h4>
+                        <p>A deep dive into how the traditional lost wax method is enhanced with modern automation and tooling.</p>
+                        <a href="#" class="read-more">Read Article</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid reveal-up">
+                <div class="footer-col">
+                    <h2 style="color: #fff; font-weight: 800; margin-bottom: 25px; font-size: 2.2rem; letter-spacing: -1px;">STAR<span style="color: var(--primary);">CAST</span></h2>
+                    <p style="font-size: 0.95rem; line-height: 1.8; color: #94a3b8;">Dedicated to upholding the highest industry benchmarks, consistently delivering excellence in product quality, punctuality in delivery, and steadfastness in process reliability.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#products">Product</a></li>
+                        <li><a href="#">Career</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Products</h4>
+                    <ul>
+                        <li><a href="#">Pump & Valves</a></li>
+                        <li><a href="#">General Engineering</a></li>
+                        <li><a href="#">Automation</a></li>
+                        <li><a href="#">Oil & Gas</a></li>
+                        <li><a href="#">Earth Movers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul class="contact-list">
+                        <li><span>📍</span> Plot 16A-16B, Survey 93, Padavala Naranka Road, Kotda Sangani, Rajkot-360024, Gujarat, India</li>
+                        <li><span>📞</span> +91 94266 69363<br>+91 95746 80103</li>
+                        <li><span>📧</span> info@starcastdemo.com<br>sales@starcastdemo.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom reveal-up delay-1">
+                &copy; 2026 Star Cast. All Rights Reserved. Transforming Ideas into High-Quality Castings.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sticky Glassmorphism Header
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Advanced Multi-Directional Scroll Reveals
+        function revealElements() {
+            const reveals = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right, .reveal-scale');
+            const windowHeight = window.innerHeight;
+            const elementVisible = 100;
+
+            reveals.forEach((reveal) => {
+                const elementTop = reveal.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('active');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', revealElements);
+        revealElements(); // Trigger on initial load
+    </script>
+</body>
+</html>
